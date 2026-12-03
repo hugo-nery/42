@@ -36,7 +36,9 @@ def main() -> None:
             crew_size=6,
             power_level=85.5,
             oxygen_level=92.3,
-            last_maintenance=datetime.fromisoformat("2026-06-26")
+            last_maintenance=datetime.fromisoformat("2026-06-26"),
+            is_operational=False,
+            notes=""
         )
         print_station(valid_station)
 
