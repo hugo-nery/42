@@ -19,7 +19,7 @@ def mage_stats(mages: list[dict]) -> dict:
     min_power: int = 0
     avg_power: float = 0.0
 
-    mages = list(filter(lambda mage: 'power' in mage.keys(), mages))
+    mages = list(filter(lambda mage: 'power' in mage, mages))
     
     if mages:
         max_power = max(mages, key = lambda mage: mage['power'])['power']
