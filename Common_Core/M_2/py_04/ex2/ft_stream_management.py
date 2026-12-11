@@ -26,8 +26,8 @@ if __name__ == "__main__":
         sys.stdout.write("Enter new file name (or empty): ")
         sys.stdout.flush()
         new_file = sys.stdin.readline()[:-1]
-        sys.stdout.write(f"Saving data to '{new_file}'\n")
         try:
+            sys.stdout.write(f"Saving data to '{new_file}'\n")
             f = open(new_file, "w")
             f.write(content)
             sys.stdout.write(f"Data saved in file '{new_file}'.\n")

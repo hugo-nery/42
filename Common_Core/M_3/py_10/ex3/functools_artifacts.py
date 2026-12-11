@@ -3,6 +3,7 @@ from operator import add, mul
 from collections.abc import Callable
 from typing import Any
 
+
 def base_enchantment(power: int, element: str, target: str) -> str:
     return f"{element.capitalize()}, with {power}HP, attacks {target}."
 
@@ -62,7 +63,7 @@ def spell_dispatcher() -> Callable[[Any], str]:
 
 if __name__ == "__main__":
 
-    spell_powers = [39, 30, 48, 19, 25, 34]
+    spell_powers = [19, 25, 34]
     operations = ['add', 'multiply', 'max', 'min']
 
     print("\nTesting spell reducer...")
