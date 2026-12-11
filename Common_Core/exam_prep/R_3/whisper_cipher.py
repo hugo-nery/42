@@ -7,31 +7,29 @@ The shift can be negative (shift left).
 
 def whisper_cipher(text: str, shift: int) -> str:
 
+    shift %= 26
+
     if shift == 0:
         return text
     
-    res = ""
+    res = []
     for c in text:
-        if c.isalpha():
-            
-            if shift >= 0:
-                if ((ord(c) <= 90 and ord(c) + shift > 90) or
-                    (ord(c) <= 122 and ord(c) + shift > 122)):
-                    c = chr(ord(c) - 26 + shift)
-                else:
-                    c = chr(ord(c) + shift)
+        if 'a' <= c <= 'z' or 'A' <= c <= 'Z':
+            if ((c.isupper() and ord(c) + shift > 90) or
+                (c.islower() and ord(c) + shift > 122)):
+                c = chr(ord(c) - 26 + shift)
             else:
-                if ((ord(c) <= 90 and ord(c) + shift < 65) or
-                    (ord(c) <= 122 and ord(c) + shift < 97)):
-                    c = chr(ord(c) + 26 + shift)
-                else:
-                    c = chr(ord(c) + shift)
-        res += c
-    return res
+                c = chr(ord(c) + shift)
+        res.append(c)
+    return "".join(res)
 
 
 if __name__ == "__main__":
-    print("out:", whisper_cipher("hello", 3))
+
+    print("out:", whisper_cipher("def", -3))
+    print("exp: abc\n")
+
+    print("out:", whisper_cipher("hello", 29))
     print("exp: khoor\n")
 
     print("out:", whisper_cipher("Hello World!", 1))
