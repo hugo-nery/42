@@ -2,6 +2,7 @@ from collections.abc import Callable
 from functools import wraps
 from time import perf_counter, sleep
 from typing import Any
+from random import choice
 
 
 def spell_timer(func: Callable) -> Callable:
@@ -35,19 +36,22 @@ def retry_spell(max_attempts: int) -> Callable:
                 try:
                     return func(*args, **kwargs)
                 except Exception:
-                    print(f"Spell failed, retrying... (attempt {t}/{max_attempts})")
-            return f"Spell casting failed after {max_attempts} attempts"
+                    print("Spell failed, retrying... "
+                          f"(attempt {t}/{max_attempts})")
+            return f"Spell casting failed after {max_attempts} attempts."
         return cast_spell
     return validator
 
 
 class MageGuild:
+
     @staticmethod
     def validate_mage_name(name: str) -> bool:
-        return True
+        return len(name) >= 3 and name.isalpha()
 
+    @power_validator(10)
     def cast_spell(self, spell_name: str, power: int) -> str:
-        return ""
+        return f"Successfully cast {spell_name} with {power} power."
 
 
 if __name__ == "__main__":
@@ -59,14 +63,14 @@ if __name__ == "__main__":
                 sleep(0.1)
         if power > 100:
             raise ValueError("Tooooo much power..... Boooommm")
-        
+
         return "Slowball cast!"
 
     test_powers = [10, 25, 20, 13, 23]
-    # mage_names = ['Ash', 'Rowan', 'Kai', 'Phoenix', 'Zara', 'Casey']
-    # invalid_names = ['Jo', 'A', 'Alex123', 'Test@Name']
+    mage_names = ['Ash', 'Rowan', 'Kai', 'Phoenix', 'Zara', 'Casey']
+    invalid_names = ['Jo', 'A', 'Alex123', 'Test@Name']
 
-    print("Testing spell timer...")
+    print("\nTesting spell timer...")
     st_bt = spell_timer(slow_ball)
     print(f"Result: {st_bt(None, 2)}")
 
@@ -80,4 +84,10 @@ if __name__ == "__main__":
     print(rs_bt(None, 101))
     print(rs_bt(None, 100))
 
-    
+    print("\nTesting MageGuild...")
+    mg = MageGuild()
+    print(mg.validate_mage_name(choice(mage_names)))
+    print(mg.validate_mage_name(choice(invalid_names)))
+
+    print(mg.cast_spell("Lightning", 15))
+    print(mg.cast_spell("Heal", 5), end="\n\n")

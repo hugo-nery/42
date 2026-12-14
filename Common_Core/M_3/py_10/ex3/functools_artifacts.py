@@ -43,11 +43,11 @@ def spell_dispatcher() -> Callable[[Any], str]:
     @singledispatch
     def base_spell(entry: Any) -> str:
         return "Unknown spell type"
-    
+
     @base_spell.register
     def int_spell(entry: int) -> str:
         return f"Damage spell: {entry} damage"
-    
+
     @base_spell.register
     def str_spell(entry: str) -> str:
         return f"Enchantment: {entry}"
@@ -55,7 +55,7 @@ def spell_dispatcher() -> Callable[[Any], str]:
     @base_spell.register
     def list_spell(entry: list) -> str:
         if not entry:
-            return f"Multi-cast: but no spells passed"
+            return "Multi-cast: but no spells passed"
         return f"Multi-cast: {len(entry)} spell(s)"
 
     return base_spell
@@ -78,7 +78,7 @@ if __name__ == "__main__":
     print("\nTesting partial enchanter...")
     p_e = partial_enchanter(base_enchantment)
     print(p_e['fire'](target="shield"))
-    
+
     print("\nTesting memoized fibonacci...")
     print(f"Fib (0): {memoized_fibonacci(0)}")
     print(f"Fib (1): {memoized_fibonacci(1)}")

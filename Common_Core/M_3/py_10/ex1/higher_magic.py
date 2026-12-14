@@ -18,7 +18,7 @@ def lightning(target: str, power: int) -> str:
 
 
 def spell_combiner(spell1: Callable, spell2: Callable) -> Callable:
-    def comb(*args, **kwargs) -> tuple[str,str]:
+    def comb(*args, **kwargs) -> tuple[str, str]:
         return (spell1(*args, **kwargs), spell2(*args, **kwargs))
     return comb
 
@@ -37,6 +37,7 @@ def conditional_caster(condition: Callable, spell: Callable) -> Callable:
         else:
             return "Spell fizzled"
     return cond
+
 
 def spell_sequence(spells: list[Callable]) -> Callable:
     def seq(*args, **kwargs) -> list[str]:

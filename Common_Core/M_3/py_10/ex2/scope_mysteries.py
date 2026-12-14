@@ -4,6 +4,7 @@ from typing import Any
 
 def mage_counter() -> Callable:
     c: int = 0
+
     def counter() -> int:
         nonlocal c
         c += 1
@@ -13,6 +14,7 @@ def mage_counter() -> Callable:
 
 def spell_accumulator(initial_power: int) -> Callable:
     accumulated_power: int = initial_power
+
     def accumulator(increase: int) -> int:
         nonlocal accumulated_power
         accumulated_power += increase
@@ -22,7 +24,7 @@ def spell_accumulator(initial_power: int) -> Callable:
 
 def enchantment_factory(enchantment_type: str) -> Callable:
     # return lambda item_name : (f"{enchantment_type} {item_name}")
-    def enchanted (item_name: str) -> str:
+    def enchanted(item_name: str) -> str:
         return f"{enchantment_type} {item_name}"
     return enchanted
 
