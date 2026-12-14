@@ -47,7 +47,9 @@ class MageGuild:
 
     @staticmethod
     def validate_mage_name(name: str) -> bool:
-        return len(name) >= 3 and name.isalpha()
+        return (len(name) >= 3
+                and not name.isspace()
+                and all(c.isalpha() or c.isspace() for c in name))
 
     @power_validator(10)
     def cast_spell(self, spell_name: str, power: int) -> str:

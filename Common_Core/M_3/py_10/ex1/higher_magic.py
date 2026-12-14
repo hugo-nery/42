@@ -34,8 +34,7 @@ def conditional_caster(condition: Callable, spell: Callable) -> Callable:
     def cond(*args, **kwargs):
         if condition(*args, **kwargs):
             return spell(*args, **kwargs)
-        else:
-            return "Spell fizzled"
+        return "Spell fizzled"
     return cond
 
 
